@@ -12,7 +12,7 @@ let
   version = "070527";
 
   src = fetchurl {
-    url = "mirror://sourceforge/heirloom/heirloom-devtools/heirloom-devtools-${version}.tar.bz2";
+    url = "mirror://sourceforge/heirloom/heirloom-devtools/${version}/heirloom-devtools-${version}.tar.bz2";
     sha256 = "9f233d8b78e4351fe9dd2d50d83958a0e5af36f54e9818521458a08e058691ba";
   };
 
