@@ -25,7 +25,7 @@ stdenv.mkDerivation {
   inherit (param) version;
 
   src = fetchurl {
-    url = "https://www.lri.fr/~filliatr/functory/download/functory-${param.version}.tar.gz";
+    url = "https://usr.lmf.cnrs.fr/~jcf/functory/download/functory-${param.version}.tar.gz";
     inherit (param) sha256;
   };
 
