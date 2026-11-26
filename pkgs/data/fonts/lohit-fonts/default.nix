@@ -10,66 +10,79 @@ let
       label = "Assamese";
       version = "2.91.5";
       hash = "sha256-Oo/hHHFg/Nu3eaZLMdBclY90lKU2AMFUclyXHxGaAgg=";
+      gentooPrefix = "de";
     };
     bengali = {
       label = "Bengali";
       version = "2.91.5";
       hash = "sha256-QGf94TdQS2c9+wSSDK4Mknw5ubCGTuvg0xoNaJdirBc=";
+      gentooPrefix = "e4";
     };
     devanagari = {
       label = "Devanagari script";
       version = "2.95.4";
       hash = "sha256-6CbOCqOei5eO1zwNQZvB+fFDkqxvJnK82z+zmClhRAE=";
+      gentooPrefix = "4e";
     };
     gujarati = {
       label = "Gujarati";
       version = "2.92.4";
       hash = "sha256-BpwibF0/HXDvXpDEek0fj73cxo2QC1hSfQ49Q/ZOZg8=";
+      gentooPrefix = "14";
     };
     gurmukhi = {
       label = "Gurmukhi script";
       version = "2.91.2";
       hash = "sha256-5iLFW2FEE5LBqoALi+3sUjwC0ADntsp259TP+bYwR9g=";
+      gentooPrefix = "0e";
     }; # renamed from Punjabi
     kannada = {
       label = "Kannada";
       version = "2.5.4";
       hash = "sha256-7y2u0tBdNYCeY7Y+aqhxXP7Qv6GglJeVO1wvM9CzyIQ=";
+      gentooPrefix = "58";
     };
     malayalam = {
       label = "Malayalam";
       version = "2.92.2";
       hash = "sha256-SzM38vuAlP9OMC8kUuHQylmH8TUjCeg1y/Zcu2I2bjA=";
+      gentooPrefix = "62";
     };
     marathi = {
       label = "Marathi";
       version = "2.94.2";
       hash = "sha256-jK1Gwcr5gqzRNkbIxs4V/OYgUlUEpU0OYzKDTkiMlqM=";
+      gentooPrefix = "41";
     };
     nepali = {
       label = "Nepali";
       version = "2.94.2";
       hash = "sha256-OX1ekxeSbVGOrdbZ3Jvu4nii0zkgbuij10JIzqRcFx4=";
+      gentooPrefix = "3d";
     };
     odia = {
       label = "Odia";
       version = "2.91.2";
       hash = "sha256-3/eczBGGZj4QPs7KY0as9zk5HaBfhgz6YgU0qmwpVcA=";
+      gentooPrefix = "41";
     }; # renamed from Oriya
     tamil-classical = {
       label = "Classical Tamil";
       version = "2.5.4";
       hash = "sha256-6SsddTCEUHMoF7X4+i7eXimmMuktfFAl8uz95RwM+yg=";
+      gentooPrefix = "94";
     };
     tamil = {
       label = "Tamil";
       version = "2.91.3";
       hash = "sha256-8lcNw87o9lhQsKwCqwBSfx7rhcrH/eEqac7EsA9/w/E=";
+      gentooPrefix = "c8";
     };
     telugu = {
       label = "Telugu";
       version = "2.5.5";
       hash = "sha256-cZh93NfEB+5S1JeEowtBMJ0nbZsFGpbEp2WAtzxrA8A=";
+      gentooPrefix = "aa";
     };
   };
   gplfonts = {
@@ -102,12 +115,18 @@ let
       label,
       version,
       hash,
+      gentooPrefix ? null,
     }:
     stdenvNoCC.mkDerivation {
       inherit pname version;
 
       src = fetchurl {
-        url = "https://releases.pagure.org/lohit/lohit-${pname}-ttf-${version}.tar.gz";
+        # Gentoo uses the first byte of BLAKE2B(filename) for its retained distfiles.
+        urls =
+          lib.optional (
+            gentooPrefix != null
+          ) "https://distfiles.gentoo.org/distfiles/${gentooPrefix}/lohit-${pname}-ttf-${version}.tar.gz"
+          ++ [ "https://releases.pagure.org/lohit/lohit-${pname}-ttf-${version}.tar.gz" ];
         inherit hash;
       };
 
