@@ -1,0 +1,58 @@
+diff --git a/src/cfgfile.c b/src/cfgfile.c
+index e005f224..7de2d3ee 100644
+--- a/src/cfgfile.c
++++ b/src/cfgfile.c
+@@ -56,7 +56,7 @@
+     memcpy(&fctx.argv[1], argv, sizeof(const char *) * argc);
+ 
+     if (fun_validate(&fctx) < 0) {
+-        cfg_error(cfg, last_error());
++        cfg_error(cfg, "%s", last_error());
+         return -1;
+     }
+ 
+@@ -111,7 +111,7 @@
+     memcpy(&fctx.argv[1], argv, sizeof(const char *) * argc);
+ 
+     if (req_validate(&fctx) < 0) {
+-        cfg_error(cfg, last_error());
++        cfg_error(cfg, "%s", last_error());
+         return -1;
+     }
+ 
+@@ -351,7 +351,7 @@
+ 
+         uint8_t bootstrap[440];
+         if (fread(bootstrap, 1, sizeof(bootstrap), fp) != sizeof(bootstrap)) {
+-            cfg_error(cfg, "mbr bootstrap code in '%s' should be %d bytes", path, sizeof(bootstrap));
++            cfg_error(cfg, "mbr bootstrap code in '%s' should be %zu bytes", path, sizeof(bootstrap));
+             fclose(fp);
+             return -1;
+         }
+@@ -362,7 +362,7 @@
+         cfg_setstr(sec, "bootstrap-code", bootstrap_str);
+     }
+     if (mbr_verify_cfg(sec) < 0) {
+-        cfg_error(cfg, last_error());
++        cfg_error(cfg, "%s", last_error());
+         return -1;
+     }
+ 
+@@ -374,7 +374,7 @@
+     cfg_t *sec = MOST_RECENTLY_ADDED_SECTION(opt);
+ 
+     if (gpt_verify_cfg(sec) < 0) {
+-        cfg_error(cfg, last_error());
++        cfg_error(cfg, "%s", last_error());
+         return -1;
+     }
+ 
+@@ -386,7 +386,7 @@
+     cfg_t *sec = MOST_RECENTLY_ADDED_SECTION(opt);
+ 
+     if (uboot_env_verify_cfg(sec) < 0) {
+-        cfg_error(cfg, last_error());
++        cfg_error(cfg, "%s", last_error());
+         return -1;
+     }
+ 

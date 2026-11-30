@@ -30,6 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-SIRDVlC/g+rq5m4Ind7dqPzjdCjAxRK/kAdXt6byL/8=";
   };
 
+  patches = [
+    # Backport the cfg_error fixes from https://github.com/fwup-home/fwup/commit/bd7a55e67a1b322506eb429a339984ffb7fe59b5.
+    ./cfg-error-format.patch
+  ];
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
