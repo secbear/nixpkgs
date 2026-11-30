@@ -26,9 +26,13 @@ let
   ];
 in
 stdenv.mkDerivation {
+  __structuredAttrs = true;
   name = "tempora-lgc";
   inherit nativeBuildInputs;
   inherit srcs;
+  dontUnpack = true;
+  # The fonts are self-contained; source hashes in filenames are not runtime references.
+  unsafeDiscardReferences.out = true;
   installPhase = ''
     mkdir -p "$out/share/fonts/opentype/public"
     cp ${toString srcs} "$out/share/fonts/opentype/public"
