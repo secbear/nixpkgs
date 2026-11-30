@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/45Drives/lib45d/commit/a607e278182a3184c004c45c215aa22c15d6941d.patch";
       hash = "sha256-sMAvOp4EjBXGHa9PGuuEqJvpEvUlMuzRKCfq9oqQLgY=";
     })
+    # From https://github.com/NixOS/nixpkgs/commit/39b09f3f57fa4971fcde8fd8eedb6f8ba5d97869.
+    ./stringstream.patch
   ];
 
   installPhase = ''

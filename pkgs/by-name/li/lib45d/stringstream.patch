@@ -1,0 +1,12 @@
+diff --git a/src/impl/bytes.cpp b/src/impl/bytes.cpp
+index 1dac914..a635fca 100644
+--- a/src/impl/bytes.cpp
++++ b/src/impl/bytes.cpp
+@@ -25,6 +25,7 @@
+ #include <cstdint>
+ #include <iomanip>
+ #include <regex>
++#include <sstream>
+ 
+ ffd::Bytes::Bytes(const std::string &str) {
+ 	set(str);
