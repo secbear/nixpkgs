@@ -17,6 +17,11 @@ stdenv.mkDerivation {
     sha256 = "sha256-m4xdsEJGKxLgp/d5ipxQ+cKG3z7rlvpPL6hELnDu6Hk=";
   };
 
+  # Bison emits pcalc.h alongside pcalc.c: https://github.com/NixOS/nixpkgs/pull/587367.
+  postPatch = ''
+    echo 'symbol.o pcalcl.o: pcalc.c' >> Makefile
+  '';
+
   # Since C23, coercing functions with different parameter lists to a function pointer with no
   # parameter specified triggers a hard error: `symbol.c:92:22: error: initialization of
   # 'int (*)(void)' from incompatible pointer type 'int (*)(double)' [-Wincompatible-pointer-types]`
