@@ -28,7 +28,10 @@ stdenv.mkDerivation {
 
   installPhase = ''
     runHook preInstall
-    install o/third_party/python/*.com -Dt $out/bin
+    for program in pystone freeze pycomp pyobj hello repl; do
+      install -Dm755 "o//third_party/python/$program" "$out/bin/$program.com"
+    done
+    install -Dm755 o//third_party/python/python3 "$out/bin/python.com"
     runHook postInstall
   '';
 
